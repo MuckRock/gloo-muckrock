@@ -10,7 +10,7 @@ class FOIARequestData {
 
 enum RecordsStatus {
   NOT_APPLICABLE @description("The request is still being processed, or records status is not yet determined. Use this as the default for in-progress, payment, fix, and indeterminate situations.")
-  RECORDS_FOUND @description("The agency has explicitly confirmed or already provided records for this specific request. Do NOT use if records are merely implied or inferred from context — only use when the agency has actually attached/provided records or explicitly stated 'records were found/exist for your request'.")
+  RECORDS_FOUND @description("The agency has released records to the requester for this specific request — attached them, linked to them, or stated that they were sent electronically. Do NOT use when records have only been located, gathered or received from another office and are still being reviewed, redacted or prepared: nothing has been released yet, so use NOT_APPLICABLE.")
   NO_RECORDS_FOUND @description("The agency has affirmatively confirmed that no responsive records exist for this request. Use only when the agency explicitly states there are no records — not when they are simply not the custodian or are redirecting to another agency.")
   MORE_RECORDS_PENDING @description("The agency has released some records but explicitly states additional records are still forthcoming for this same request.")
 }
@@ -39,7 +39,9 @@ function ExtractRequestData(request_text: string) -> FOIARequestData {
     - One-time passcode / OTP / login authentication code for a FOIA portal → INDETERMINATE (not IN_PROGRESS).
     - Test/verification email from agency asking requester to confirm email address → FIX_REQUIRED.
     - Third-party system emails (Cisco, Dropbox, ZixCorp, etc.) not from the FOIA agency → INDETERMINATE.
-    - RECORDS_FOUND only when records are explicitly provided or confirmed — not inferred from discussing a case file or estimating fees.
+    - RECORDS_FOUND only when records have actually been released to the requester — not inferred from discussing a case file or estimating fees.
+    - Records located or under review, but nothing released yet → IN_PROGRESS + NOT_APPLICABLE (not RECORDS_FOUND).
+    - Records mailed or shipped on physical media (paper, CD, flash drive) and not yet received → IN_PROGRESS + NOT_APPLICABLE (not REQUEST_COMPLETED).
     - Records explicitly provided/attached, even if the agency also cites exemptions for some items → REQUEST_COMPLETED + RECORDS_FOUND (not REQUEST_REJECTED). REJECTED requires all records to have been denied.
     - Records provided for the primary request scope → REQUEST_COMPLETED + RECORDS_FOUND, even if the agency separately asks about extending or expanding the scope in the same letter.
     - Asking requester to choose delivery method (mail vs. in-person pickup) for records already being prepared → IN_PROGRESS (not FIX_REQUIRED).
