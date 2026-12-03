@@ -26,7 +26,26 @@
     "username": "Alpha",
     "communication": "Dear Jason Koebler, \nThe Treasury FOIA Public Access Link has requested you to enter the following One Time Passcode in order to login to your account. \n\nOne Time Passcode: 304316\nRegards, \nDepartment of Treasury",
     "file_text": "",
-    "status": "indeterminate"
+    "status": "indeterminate",
+    "prior_status": "done",
+    "request_text": "To Whom It May Concern:\r\n\r\nPursuant to the Freedom of Information Act, I hereby request the following records:\r\n\r\nI am seeking documents or records that:\r\n\r\n- Discuss the legal, economic, or practical aspects of minting such a coin.\r\n- Provide assessments or evaluations of the possible impacts on the national and international economy.\r\n- Detail any communication or correspondence discussing such a coin, both internally within the US Mint and externally with other government agencies or private entities.\r\n\r\nPlease limit the search to documents produced in the year 2023.\r\n\r\nI understand that a search and duplication fee may apply. If the cost exceeds $25, please contact me before proceeding. If my request is too broad or does not reasonably describe the records, please let me know and I will provide more detail.\r\n\r\nAs the information sought concerns a topic of public interest, I kindly request a waiver of fees associated with this request as provided by 5 U.S.C. \u00a7 552(a)(4)(A)(iii). This information is not sought for commercial purposes and its release contributes significantly to public understanding of government operations and activities.\r\n\r\nIf you choose to deny this request, please provide a written explanation for the denial including a reference to the specific statutory exemption(s) upon which you rely. Also, please provide all segregable portions of otherwise exempt material.\r\n\r\nI look forward to your response within the 20 business days, as the statute requires. Than",
+    "thread": [
+      {
+        "date": "2023-05-23T04:34:16+00:00",
+        "from_agency": true,
+        "text": "Dear Jason Koebler, \r\n\r\nOnce you login, please change your password to protect your account details. \r\n\r\nPassword: 76QStf&@\r\nRegards, \r\nDepartment of Treasury"
+      },
+      {
+        "date": "2023-05-23T04:34:15+00:00",
+        "from_agency": true,
+        "text": "Dear Jason Koebler, \r\n\r\nA temporary password has been issued and sent to the email address provided.\u00a0Please check your email for this temporary password and return to\u00a0https://foia.treasury.gov/ to login. If you have any previously submitted requests to Department of Treasury you will be able to view them by logging into your user account \r\n\r\nKindly change the password provided by us.\r\nRegards, \r\nDepartment of Treasury"
+      },
+      {
+        "date": "2023-05-22T14:52:03.253988+00:00",
+        "from_agency": false,
+        "text": "To Whom It May Concern:\r\n\r\nPursuant to the Freedom of Information Act, I hereby request the following records:\r\n\r\nI am seeking documents or records that:\r\n\r\n- Discuss the legal, economic, or practical aspects of minting such a coin.\r\n- Provide assessments or evaluations of the possible impacts on the national and international economy.\r\n- Detail any communication or correspondence discussing such a coin, both internally within the US Mint and externally with other government agencies or private entities.\r\n\r\nPlease limit the search to documents produced in the year 2023.\r\n\r\nI understand that a search and duplication fee may apply. If the cost exceeds $25, please contact me before proceeding. If my request is too broad or does not reasonably describe the records, please let me know and I will provide more detail.\r\n\r\nAs the information sought concerns a topic of public interest, I kindly request a waiver of fees associated with this request as provided by 5 U.S.C. \u00a7 552(a)(4)(A)(iii). This information is not sought for commercial purposes and its release contributes significantly to public understanding of government operations and activities.\r\n\r\nIf you choose to deny this request, please provide a written explanation for the denial including a reference to the specific statutory exemption(s) upon which you rely. Also, please provide all segregable portions of otherwise exempt material.\r\n\r\nI look forward to your response within the 20 business days, as the statute requires. Than"
+      }
+    ]
   },
   {
     "name": "669894",
@@ -36,7 +55,31 @@
     "communication": "Flynn, Andrew J would like to recall the message, \\\"NSA FOIA Request 116287\\\".\n",
     "file_text": "",
     "status": "indeterminate",
-    "tracking_number": "116287"
+    "tracking_number": "116287",
+    "prior_status": "fix",
+    "request_text": "To Whom It May Concern:\r\n\r\nPursuant to the Freedom of Information Act, I hereby request the following records:\r\n\r\nPertaining to the NSA's policies and procedures for the handling of passwords. Specifically, I am requesting any documentation related to the following:\r\n\r\nAny policies ,procedures or memos related to the creation, management, or use of passwords by NSA personnel or contractors.\r\nAny training materials or guidelines provided to NSA personnel or contractors regarding password security.\r\nAny records of security breaches or incidents related to the compromise of passwords within the NSA's systems or networks.\r\nAny reports or studies related to the effectiveness of the NSA's password policies and procedures.\r\nI am making this request under the Freedom of Information Act (FOIA), 5 U.S.C. \u00a7 552. Pursuant to 5 U.S.C. \u00a7 552(a)(6)(A)(i), I request a prompt response to this request.\r\n\r\nIn support of this request, I would like to cite the following case law:\r\n\r\nMilner v. Department of the Navy, 562 U.S. 562 (2011): This case established that FOIA's exemptions must be narrowly construed, and that any doubt about the applicability of an exemption should be resolved in favor of disclosure.\r\nPhillippi v. CIA, 546 F.2d 1009 (D.C. Cir. 1976): This case established the \"Glomar response,\" which allows an agency to refuse to confirm or deny the existence of records in certain limited circumstances, such as where disclosure would compromise national security or reveal classified infor",
+    "thread": [
+      {
+        "date": "2023-05-25T09:43:21.286360+00:00",
+        "from_agency": true,
+        "text": "Flynn, Andrew J would like to recall the message, \"NSA FOIA Request 116287\".\n"
+      },
+      {
+        "date": "2023-05-25T09:40:57.176750+00:00",
+        "from_agency": true,
+        "text": "Dear Jordan Lassiter:\r\n\r\nWe received your FOIA request of 17 April 2023. Your request has been assigned Case Number 116287. We are uncertain of the records you seek and clarification is required in order for us to process your request. Please review the attached letter for additional details regarding the necessary clarification. If you choose to respond to the attached letter, your response is required within 30 days of this email.\r\n\r\nNSA Freedom of Information Office\r\n(301) 688-6527\n"
+      },
+      {
+        "date": "2023-05-25T09:37:01.072529+00:00",
+        "from_agency": true,
+        "text": "Dear Jordan Lassiter:\r\n\r\nWe received your FOIA request of [DATE]. Your request has been assigned Case Number [NUMBER]. We are uncertain of the records you seek and clarification is required in order for us to process your request. Please review the attached letter for additional details regarding the necessary clarification. If you choose to respond to the attached letter, your response is required within 30 days of this email.\r\n\r\nNSA Freedom of Information Office\r\n(301) 688-6527\n"
+      },
+      {
+        "date": "2023-05-15T05:00:25.443631+00:00",
+        "from_agency": false,
+        "text": "To Whom It May Concern:\n\nI wanted to follow up on the following Freedom of Information Act request, copied below, and originally submitted on April 17, 2023. Please let me know when I can expect to receive a response.\n\nThanks for your help, and let me know if further clarification is needed.\n\n\n"
+      }
+    ]
   },
   {
     "name": "669516",
@@ -46,6 +89,30 @@
     "communication": "New ZixCorp secure email message from VCU Health Secure Email\nTo view the secure message, click on the link below or copy and paste the link into your Internet browser address bar.\n\nhttps://vcuhealth-securemail.org/s/e?m=ABB3qMh6Fxhvqv4jq4d8KHUp&em=145498%2d17722302%40requests%2emuckrock%2ecom\n\nYou are reading the plaintext version of this message.  For a better user experience, change your email settings to enable the viewing of HTML.\n\nDo not reply to this notification message; this message was auto-generated by the sender\\'\\'s security system. To reply to the sender, click on the link above.\n\nThe secure message expires on Jun 23, 2023 @ 12:44 PM (GMT).\n\nWant to send and receive secure email messages transparently? http://www.zixcorp.com/info/zixmail_ZMC",
     "file_text": "",
     "status": "indeterminate",
-    "date_estimate": "2023-05-25"
+    "date_estimate": "2023-05-25",
+    "prior_status": "done",
+    "request_text": "To Whom It May Concern:\r\n\r\nPursuant to the Virginia Freedom of Information Act, I hereby request the following records:\r\n\r\nI am requesting 10 years (01/01/2012 to present) of total compensation records, on an annual basis with separate columns or entries for each pay component, including hire date for anyone with the word 'perfusion' in their job title.\r\n\r\nAn example of what I am seeking are records for each employee, for each year, containing the following: \r\n\r\nLast name and first initial, Date of hire, (T)Total compensation= (A)Base pay + (B)Supplemental pay + (C)Administrative pay + (D) Incentive pay + (E) Any other pay.\r\n\r\n\r\nIf you need any further clarification or if there is any way to reduce the labor required to produce these records in this detail, please let me know.\r\n\r\nThe requested documents will be made available to the general public, and this request is not being made for commercial purposes.\r\n\r\nIn the event that there are fees, I would be grateful if you would inform me of the total charges in advance of fulfilling my request. I would prefer the request filled electronically, by e-mail attachment if available.\r\n\r\nSincerely,\r\n\r\nTom Nash, a citizen of Virginia, in coordination with Brent Thye.",
+    "thread": [
+      {
+        "date": "2023-05-17T07:04:43+00:00",
+        "from_agency": true,
+        "text": "Your verification code is 123432 and will expire in 20 minutes."
+      },
+      {
+        "date": "2023-05-16T15:33:59+00:00",
+        "from_agency": true,
+        "text": "From: Michele Howell\r\nSent: Tuesday, May 16, 2023 11:32 AM\r\nTo: 145498-17722302@requests.muckrock.com\r\nSubject: RE: Virginia Freedom of Information Act Request: VCU perfusion salary request\r\n\r\nGood morning,\r\n\r\nThis office received your request for information below.  I am writing to notify you that due to the overall volume of requests and staff availability, VCU Health System Authority will require the additional seven work days to provide a response pursuant to Va. Code \u00a7 2.2-3704(B)(4) as it is not practically possible to provide the requested records or determine whether or not they are available within the five work day period.  Additionally, no costs are anticipated in fulfilling your request. You should expect a response by close of business next Thursday, May 25.  Thank you.\r\n\r\nBest,\r\n\r\nMichele S. Howell\r\nFOIA Officer\r\nVCU Health System\r\n912 W. Grace Street / P.O. Box 842041\r\nRichmond,VA 23284-2041\r\nD: (804) 827-3909 | O: (804) 828-1463\r\nMichele.Howell@vcuhealth.org<mailto:Michele.Howell@vcuhealth.org>\r\nShe/Her/Hers\r\n\r\n\r\n\r\nFrom: 145498-17722302@requests.muckrock.com<mailto:145498-17722302@requests.muckrock.com> <145498-17722302@requests.muckrock.com<mailto:145498-17722302@requests.muckrock.com>>\r\nSent: Tuesday, May 9, 2023 1:05 AM\r\nTo: Michele Howell <Michele.Howell@vcuhealth.org<mailto:Michele.Howell@vcuhealth.org>>\r\nSubject: Virginia Freedom of Information Act Request: VCU perfusion salary request\r\n\r\nMay 9, 2023 To Whom It May Concern: Pursuant to the Virginia Freed"
+      },
+      {
+        "date": "2023-05-16T15:32:03+00:00",
+        "from_agency": true,
+        "text": "\"Good morning,\r\n\r\n \r\n\r\nThis office received your request for information below.  I am writing to notify you that due to the overall volume of requests and staff availability, VCU Health System Authority will require the additional seven work days to provide a response pursuant to Va. Code \u00a7 2.2-3704(B)(4) as it is not practically possible to provide the requested records or determine whether or not they are available within the five work day period.  Additionally, no costs are anticipated in fulfilling your request. You should expect a response by close of business next Thursday, May 25.  Thank you. \r\n\r\n \r\n\r\nBest,\r\n\r\n \r\n\r\nMichele S. Howell\r\n\r\nFOIA Officer\r\n\r\nVCU Health System\r\n\r\n912 W. Grace Street / P.O. Box 842041\r\n\r\nRichmond,VA 23284-2041\r\n\r\nD: (804) 827-3909 | O: (804) 828-1463\r\n\r\nMichele.Howell@vcuhealth.org\""
+      },
+      {
+        "date": "2023-05-08T21:16:30.286535+00:00",
+        "from_agency": false,
+        "text": "To Whom It May Concern:\r\n\r\nPursuant to the Virginia Freedom of Information Act, I hereby request the following records:\r\n\r\nI am requesting 10 years (01/01/2012 to present) of total compensation records, on an annual basis with separate columns or entries for each pay component, including hire date for anyone with the word 'perfusion' in their job title.\r\n\r\nAn example of what I am seeking are records for each employee, for each year, containing the following: \r\n\r\nLast name and first initial, Date of hire, (T)Total compensation= (A)Base pay + (B)Supplemental pay + (C)Administrative pay + (D) Incentive pay + (E) Any other pay.\r\n\r\n\r\nIf you need any further clarification or if there is any way to reduce the labor required to produce these records in this detail, please let me know.\r\n\r\nThe requested documents will be made available to the general public, and this request is not being made for commercial purposes.\r\n\r\nIn the event that there are fees, I would be grateful if you would inform me of the total charges in advance of fulfilling my request. I would prefer the request filled electronically, by e-mail attachment if available.\r\n\r\nSincerely,\r\n\r\nTom Nash, a citizen of Virginia, in coordination with Brent Thye."
+      }
+    ]
   }
 ]
