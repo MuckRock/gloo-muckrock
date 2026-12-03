@@ -6,7 +6,7 @@ from baml_client.types import (
 from typing import NamedTuple, Optional, Tuple, List
 import pytest
 
-from . import process_request
+from . import RequestContext, ThreadMessage, process_request
 import json
 from pydantic import BaseModel
 
@@ -22,11 +22,21 @@ class FoiaTestCasePayload(BaseModel):
     tracking_number: Optional[str] = None
     date_estimate: Optional[str] = None
     price: Optional[float] = None
+    prior_status: Optional[str] = None
+    request_text: str = ""
+    thread: List[ThreadMessage] = []
+
+    def context(self) -> RequestContext:
+        return RequestContext(
+            prior_status=self.prior_status,
+            request_text=self.request_text,
+            thread=self.thread,
+        )
 
 
 async def base_test(test_case: FoiaTestCasePayload):
     extracted_data, status = await process_request(
-        test_case.communication or "", test_case.file_text or ""
+        test_case.communication or "", test_case.file_text or "", test_case.context()
     )
     assert status == test_case.status, (
         f"Expected {test_case.status!r}, got {status!r}\n"
@@ -137,6 +147,15 @@ class TestStatusRecent:
         await base_test(test_case)
 
 
+class TestStatusContext:
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "test_case", load_tests("tests/status_context.json"), ids=lambda x: x.name
+    )
+    async def test_case(self, test_case):
+        await base_test(test_case)
+
+
 class TestEstimatedDates:
     @pytest.mark.asyncio
     @pytest.mark.parametrize(
@@ -146,7 +165,9 @@ class TestEstimatedDates:
     )
     async def test_case(self, test_case):
         extracted_data, status = await process_request(
-            test_case.communication or "", test_case.file_text or ""
+            test_case.communication or "",
+            test_case.file_text or "",
+            test_case.context(),
         )
 
         if test_case.date_estimate:
@@ -162,7 +183,9 @@ class TestTrackingNumbers:
     )
     async def test_case(self, test_case):
         extracted_data, status = await process_request(
-            test_case.communication or "", test_case.file_text or ""
+            test_case.communication or "",
+            test_case.file_text or "",
+            test_case.context(),
         )
 
         if test_case.tracking_number:
