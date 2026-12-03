@@ -128,6 +128,15 @@ class TestStatusRejected:
         await base_test(test_case)
 
 
+class TestStatusRecent:
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "test_case", load_tests("tests/status_recent.json"), ids=lambda x: x.name
+    )
+    async def test_case(self, test_case):
+        await base_test(test_case)
+
+
 class TestEstimatedDates:
     @pytest.mark.asyncio
     @pytest.mark.parametrize(
