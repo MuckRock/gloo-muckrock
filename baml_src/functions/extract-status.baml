@@ -24,7 +24,7 @@ enum RequestStatus {
   INDETERMINATE @description("The status cannot be determined, or the communication is not substantively related to this FOIA request. Use for emails from third-party systems completely unrelated to the FOIA (email encryption services, cloud storage notifications, login alerts), one-time passcode/OTP/authentication code emails for portal login (even from a FOIA agency portal), email recall requests, or any message with no FOIA-relevant content. Do NOT use for an agency mailbox saying the requester's email was rejected or not routed — that is FIX_REQUIRED. Do NOT use for substantive emails from the FOIA agency itself — prefer IN_PROGRESS for brief agency acknowledgments.")
 }
 
-function ExtractRequestData(request_text: string) -> FOIARequestData {
+function ExtractRequestData(request_text: string, context: string?) -> FOIARequestData {
   client GPT61SolClient
   prompt #"
     You are analyzing public records correspondence to figure out what the status of the request for public records is. Your job is to extract the information from the government's response and classify the status of the request.
@@ -49,6 +49,13 @@ function ExtractRequestData(request_text: string) -> FOIARequestData {
     - Asking requester to choose delivery method (mail vs. in-person pickup) for records already being prepared → IN_PROGRESS (not FIX_REQUIRED).
     - Request administratively closed for insufficient description, even if agency offers to reopen with more detail → REQUEST_REJECTED.
 
+    {% if context %}
+    Background on this request, for context only. Use it to interpret the latest response — for example what an attachment, an earlier response or a batch refers to, or whether more records are expected — but classify the status of the request after the latest response below.
+    ###
+    {{ context }}
+    ###
+
+    {% endif %}
     Agency's response to user:
     ###
     {{ request_text }}

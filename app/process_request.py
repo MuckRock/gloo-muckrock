@@ -4,7 +4,7 @@ import logging
 import os
 from collections import defaultdict
 from enum import Enum
-from typing import Any, Awaitable, Callable, Dict, List, Tuple
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
 # Third Party
 import tiktoken
@@ -139,10 +139,78 @@ def expected_gloo_statuses(mrStatus: MRStatus) -> ExpectedOutput:
 
 enc = tiktoken.encoding_for_model("gpt-4")
 
+# MuckRock's display names, which match the wording staff and agencies use
+STATUS_NAMES = {
+    "submitted": "Processing",
+    "ack": "Awaiting Acknowledgement",
+    "processed": "Awaiting Response",
+    "appealing": "Awaiting Appeal",
+    "fix": "Fix Required",
+    "payment": "Payment Required",
+    "lawsuit": "In Litigation",
+    "rejected": "Rejected",
+    "no_docs": "No Responsive Documents",
+    "done": "Completed",
+    "partial": "Partially Completed",
+    "abandoned": "Withdrawn",
+    "consolidated": "Consolidated",
+}
+CONTEXT_MESSAGES = 4
+CONTEXT_MESSAGE_TOKENS = 250
+
+
+class ThreadMessage(BaseModel):
+    date: str
+    from_agency: bool
+    text: str
+
+
+class RequestContext(BaseModel):
+    """What was known about the request before the latest response"""
+
+    prior_status: Optional[str] = None
+    request_text: str = ""
+    # newest first
+    thread: List[ThreadMessage] = []
+
+
+def trim(text: str, max_tokens: int) -> str:
+    tokens = enc.encode(text)
+    ellipsis_tokens = enc.encode("...")
+    if len(tokens) > max_tokens:
+        tokens = tokens[: max_tokens - len(ellipsis_tokens)] + ellipsis_tokens
+    return enc.decode(tokens)
+
+
+def format_context(context: Optional[RequestContext]) -> Optional[str]:
+    """The context as prompt text, or None if there is nothing to add"""
+    if context is None:
+        return None
+    parts = []
+    if context.prior_status:
+        name = STATUS_NAMES.get(context.prior_status, context.prior_status)
+        parts.append(f"Request status before this response: {name}")
+    request = " ".join(context.request_text.split())
+    if request:
+        parts.append(f"Original request:\n{trim(request, CONTEXT_MESSAGE_TOKENS)}")
+    # the original request is often also the oldest message; send it once
+    thread = [m for m in context.thread if " ".join(m.text.split()) != request]
+    if thread:
+        lines = ["Earlier messages, newest first:"]
+        for message in thread[:CONTEXT_MESSAGES]:
+            sender = "Agency" if message.from_agency else "Requester"
+            text = trim(" ".join(message.text.split()), CONTEXT_MESSAGE_TOKENS)
+            lines.append(f"[{message.date[:10]}] {sender}: {text}")
+        parts.append("\n".join(lines))
+    return "\n\n".join(parts) or None
+
 
 @trace
 async def process_request(
-    request_text: str, file_text: str, **tags
+    request_text: str,
+    file_text: str,
+    context: Optional[RequestContext] = None,
+    **tags,
 ) -> Tuple[FOIARequestData, str]:
     if tags:
         set_tags(**tags)
@@ -151,15 +219,11 @@ async def process_request(
         file_text = f"Attached Correspondence:\n{file_text}"
         request_text = f"{request_text}\n{file_text}"
 
-    tokens = enc.encode(request_text)
-    ellipsis_tokens = enc.encode("...")
-    max_tokens = 2000
-    if len(tokens) > max_tokens:
-        tokens = tokens[: max_tokens - len(ellipsis_tokens)] + ellipsis_tokens
-    request_text = enc.decode(tokens)
+    request_text = trim(request_text, 2000)
 
     extractedData = await b.ExtractRequestData(
         request_text,
+        format_context(context),
     )
     status = map_status(extractedData)
 

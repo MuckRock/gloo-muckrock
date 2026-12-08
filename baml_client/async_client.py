@@ -82,19 +82,19 @@ class BamlAsyncClient:
     def parse_stream(self):
       return self.__llm_stream_parser
 
-    async def ExtractRequestData(self, request_text: str,
+    async def ExtractRequestData(self, request_text: str,context: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> types.FOIARequestData:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             # Use streaming internally when on_tick is provided
-            __stream__ = self.stream.ExtractRequestData(request_text=request_text,
+            __stream__ = self.stream.ExtractRequestData(request_text=request_text,context=context,
                 baml_options=baml_options)
             return await __stream__.get_final_response()
         else:
             # Original non-streaming code
             __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="ExtractRequestData", args={
-                "request_text": request_text,
+                "request_text": request_text,"context": context,
             })
             return typing.cast(types.FOIARequestData, __result__.cast_to(types, types, stream_types, False, __runtime__))
     async def PaymentValidation(self, request_text: str,
@@ -136,11 +136,11 @@ class BamlStreamClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    def ExtractRequestData(self, request_text: str,
+    def ExtractRequestData(self, request_text: str,context: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlStream[stream_types.FOIARequestData, types.FOIARequestData]:
         __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="ExtractRequestData", args={
-            "request_text": request_text,
+            "request_text": request_text,"context": context,
         })
         return baml_py.BamlStream[stream_types.FOIARequestData, types.FOIARequestData](
           __result__,
@@ -180,11 +180,11 @@ class BamlHttpRequestClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    async def ExtractRequestData(self, request_text: str,
+    async def ExtractRequestData(self, request_text: str,context: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="ExtractRequestData", args={
-            "request_text": request_text,
+            "request_text": request_text,"context": context,
         }, mode="request")
         return __result__
     async def PaymentValidation(self, request_text: str,
@@ -209,11 +209,11 @@ class BamlHttpStreamRequestClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    async def ExtractRequestData(self, request_text: str,
+    async def ExtractRequestData(self, request_text: str,context: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="ExtractRequestData", args={
-            "request_text": request_text,
+            "request_text": request_text,"context": context,
         }, mode="stream")
         return __result__
     async def PaymentValidation(self, request_text: str,
