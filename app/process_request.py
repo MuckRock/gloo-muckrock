@@ -153,6 +153,7 @@ STATUS_NAMES = {
     "done": "Completed",
     "partial": "Partially Completed",
     "abandoned": "Withdrawn",
+    "consolidated": "Consolidated",
 }
 CONTEXT_MESSAGES = 4
 CONTEXT_MESSAGE_TOKENS = 250
@@ -189,12 +190,14 @@ def format_context(context: Optional[RequestContext]) -> Optional[str]:
     if context.prior_status:
         name = STATUS_NAMES.get(context.prior_status, context.prior_status)
         parts.append(f"Request status before this response: {name}")
-    if context.request_text.strip():
-        request = trim(" ".join(context.request_text.split()), CONTEXT_MESSAGE_TOKENS)
-        parts.append(f"Original request:\n{request}")
-    if context.thread:
+    request = " ".join(context.request_text.split())
+    if request:
+        parts.append(f"Original request:\n{trim(request, CONTEXT_MESSAGE_TOKENS)}")
+    # the original request is often also the oldest message; send it once
+    thread = [m for m in context.thread if " ".join(m.text.split()) != request]
+    if thread:
         lines = ["Earlier messages, newest first:"]
-        for message in context.thread[:CONTEXT_MESSAGES]:
+        for message in thread[:CONTEXT_MESSAGES]:
             sender = "Agency" if message.from_agency else "Requester"
             text = trim(" ".join(message.text.split()), CONTEXT_MESSAGE_TOKENS)
             lines.append(f"[{message.date[:10]}] {sender}: {text}")
